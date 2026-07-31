@@ -11,8 +11,7 @@ It creates:
 - authorization policies binding the user to those roles across all entities.
 
 Set `create_user = false` to skip the user account and its authorization
-policies and create only the two roles — useful when the identity that binds to
-the roles is managed elsewhere.
+policies and create only the two roles (this is useful when you want to create the user yourself).
 
 ## Usage
 
@@ -86,7 +85,7 @@ Outputs tied to the user account and its policies are `null` when
 ## Notes
 
 - The NKP and CSI operation lists are maintained as internal `locals` in
-  [`operations.tf`](operations.tf); They are built up from the official
+  [`operations.tf`](operations.tf). They're built up from the official
   Nutanix documentation:
   - NKP role: [Prism Central role permissions](https://portal.nutanix.com/page/documents/details?targetId=Nutanix-Kubernetes-Platform-v2_18:top-prism-central-role-permissions-r.html)
   - CSI Driver role: [CSI non-admin permissions list](https://portal.nutanix.com/page/documents/details?targetId=CSI-Volume-Driver:csi-csi-non-admin-permissions-list-r.html)

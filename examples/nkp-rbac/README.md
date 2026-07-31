@@ -67,16 +67,16 @@ when the identity that binds to the roles is managed elsewhere. In that mode the
 The Prism Central connection settings are inputs to this example, not the module.
 Set them however you prefer:
 
-- a `terraform.tfvars` file — copy [`terraform.tfvars.example`](terraform.tfvars.example)
+- a `terraform.tfvars` file - copy [`terraform.tfvars.example`](terraform.tfvars.example)
   to `terraform.tfvars` and edit it, or
 - `TF_VAR_*` environment variables, or
 - the `tf.sh` wrapper described below.
 
 | Variable            | Required | Default | Description                                          |
 | ------------------- | -------- | ------- | ---------------------------------------------------- |
-| `nutanix_username`  | yes      | —       | Prism Central username used to authenticate.         |
-| `nutanix_password`  | yes      | —       | Prism Central password (sensitive).                  |
-| `nutanix_endpoint`  | yes      | —       | Prism Central hostname or IP address.                |
+| `nutanix_username`  | yes      | -       | Prism Central username used to authenticate.         |
+| `nutanix_password`  | yes      | -       | Prism Central password (sensitive).                  |
+| `nutanix_endpoint`  | yes      | -       | Prism Central hostname or IP address.                |
 | `nutanix_port`      | no       | `9440`  | Prism Central port.                                  |
 | `nutanix_insecure`  | no       | `true`  | Skip TLS certificate verification when connecting.   |
 
