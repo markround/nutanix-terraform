@@ -4,7 +4,47 @@ This example provisions the Nutanix Prism identity and RBAC objects required to
 operate [NKP (Nutanix Kubernetes Platform)](https://www.nutanix.com/products/kubernetes-platform)
 by calling the [`nkp-rbac`](../../modules/nkp-rbac) module.
 
-It creates:
+## TL;DR 
+
+> "I just want to quickly create a NKP account on Prism Central without the fuss"
+
+Here's the simple steps using this example codebase, feel free to ignore everything else.
+
+1. Install Terraform or OpenTofu. On Mac, this is easiest with [homebrew](https://brew.sh): `brew install opentofu`
+2. Clone this repository and switch to the example directory:
+```bash
+git clone https://github.com/markround/nutanix-terraform.git
+cd nutanix-terraform/examples/nkp-rbac
+```
+3. Set the environment variables you'd usually use when deploying NKP, providing your PC endpoint, and credentials for a user with permissions to create IAM resources (usually the `admin` or similar account):
+
+```bash
+export NUTANIX_USER="admin"
+export NUTANIX_PASSWORD="<your password here>"
+export NUTANIX_ENDPOINT="prism-central.example.com"
+export NUTANIX_PORT="9440"
+```
+
+4. Initialise the terraform and apply:
+```bash
+./tf.sh init
+./tf.sh apply
+```
+
+Check the output and confirm you want to apply the changes.
+
+5. That's it! You should now have a `nkp` user with required roles created with a randomly-generated password. You can retrieve this with:
+
+```bash
+./tf.sh output -raw nkp_password
+```
+
+Or set it to whatever you want in the Prism Central UI.
+
+
+## The main documentation
+
+This module creates:
 
 - a Prism Central local **`nkp`** user account (not a domain/LDAP/SAML account),
 - an **NKP role** and a **CSI role** built from the required Prism Central operations,
