@@ -8,6 +8,7 @@ Terraform/OpenTofu modules that I've created to support my Nutanix homelab runni
 - [`nkp-rbac`](modules/nkp-rbac) -
 provisions a Prism Central `nkp` user, NKP and CSI roles, and the authorization policies
 that bind them. Useful to create a dedicated account for deploying NKP without falling back to using the `admin` account!
+  - [Quickstart guide](examples/nkp-rbac#tldr) - how to simply create the required NKP user
   - Module docs: [modules/nkp-rbac/README.md](modules/nkp-rbac/README.md)
 - More to come!
 
