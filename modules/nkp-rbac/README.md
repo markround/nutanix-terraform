@@ -87,6 +87,9 @@ Outputs tied to the user account and its policies are `null` when
 - The NKP and CSI operation lists are maintained as internal `locals` in
   [`operations.tf`](operations.tf). They're built up from the official
   Nutanix documentation:
-  - NKP role: [Prism Central role permissions](https://portal.nutanix.com/page/documents/details?targetId=Nutanix-Kubernetes-Platform-v2_18:top-prism-central-role-permissions-r.html)
+  - NKP role: [Prism Central role permissions](https://portal.nutanix.com/page/documents/details?targetId=Nutanix-Kubernetes-Platform-v2_19:top-prism-central-role-permissions-r.html)
   - CSI Driver role: [CSI non-admin permissions list](https://portal.nutanix.com/page/documents/details?targetId=CSI-Volume-Driver:csi-csi-non-admin-permissions-list-r.html)
+
+> [!IMPORTANT]
+>I do not (yet) target PC 7.6. There are a few extra Prism Central permissions that are required if you are running on PC 7.6 - see the linked docs for details.
 

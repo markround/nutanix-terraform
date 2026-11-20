@@ -1,27 +1,32 @@
 locals {
   
   nkp_operations = [
+    "Create_Category",
+    "Delete_Category",
+    "View_Category",
     "Create_New_Virtual_Machine",
     "Delete_Existing_Virtual_Machine",
     "Power_On_Virtual_Machine",
-    "View_Existing_Virtual_Machine",
     "Update_Virtual_Machine_Custom_Attributes",
-    "Create_Category",
-    "Delete_Category",
-    "Delete_Value_Category",
-    "View_Category",
-    "View_Cluster",
-    "View_Cluster_Pgpu_Profiles",
-    "View_Cluster_Vgpu_Profiles",
-    "View_Host",
+    "View_Existing_Virtual_Machine",
+    "View_Virtual_Machine_NIC",
+    "Create_Virtual_Machine_NIC",
+    "Update_Virtual_Machine_NIC",
+    "View_Image",
     "Create_Image",
     "Delete_Image",
-    "View_Image",
+    "View_Nic_Profile",
     "View_Domain_Manager",
     "View_Project",
     "View_Subnet",
+    "View_User",
+    "View_Host",
+    "View_Storage_Container",
     "Detach_Volume_Group_From_AHV_VM",
-    "View_VPC"
+    "View_Cluster",
+    "View_Cluster_Host",
+    "View_Cluster_Pgpu_Profiles",
+    "View_Cluster_Vgpu_Profiles",    
   ]
 
   csi_operations = [
