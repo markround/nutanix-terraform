@@ -25,3 +25,9 @@ variable "nutanix_insecure" {
   type        = bool
   default     = true
 }
+
+variable "enable_pc76_operations" {
+  description = "Set to true if Prism Central is version 7.6 or later, to add the extra operations PC 7.6+ requires to the NKP and CSI roles."
+  type        = bool
+  default     = false
+}

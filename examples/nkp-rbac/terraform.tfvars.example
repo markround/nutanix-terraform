@@ -3,3 +3,7 @@ nutanix_password = "changeme"
 nutanix_endpoint = "prism-central.example.com"
 nutanix_port     = 9440
 nutanix_insecure = true
+
+# Uncomment and set to true if Prism Central is version 7.6 or later.
+# (Values here override the NUTANIX_PC76 environment variable used by tf.sh.)
+# enable_pc76_operations = true

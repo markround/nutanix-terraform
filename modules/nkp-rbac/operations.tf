@@ -87,14 +87,26 @@ locals {
     "Get_Cluster_Network_Segment",
     "View_Resource_Groups"
   ]
+
+  # Effective operation lists: the PC 7.6+ operations are only included when
+  # var.enable_pc76_operations is true, as they do not exist on earlier versions.
+  nkp_role_operations = distinct(concat(
+    local.nkp_operations,
+    var.enable_pc76_operations ? local.nkp_operations_pc76 : [],
+  ))
+
+  csi_role_operations = distinct(concat(
+    local.csi_operations,
+    var.enable_pc76_operations ? local.csi_operations_pc76 : [],
+  ))
 }
 
 data "nutanix_operations_v2" "nkp" {
-  for_each = toset(local.nkp_operations)
+  for_each = toset(local.nkp_role_operations)
   filter   = "displayName eq '${each.value}'"
 }
 
 data "nutanix_operations_v2" "csi" {
-  for_each = toset(local.csi_operations)
+  for_each = toset(local.csi_role_operations)
   filter   = "displayName eq '${each.value}'"
 }

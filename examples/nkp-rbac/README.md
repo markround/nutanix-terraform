@@ -25,6 +25,12 @@ export NUTANIX_ENDPOINT="prism-central.example.com"
 export NUTANIX_PORT="9440"
 ```
 
+If your Prism Central is version 7.6 or later, also set:
+
+```bash
+export NUTANIX_PC76="true"
+```
+
 4. Initialise the terraform and apply:
 ```bash
 ./tf.sh init
@@ -79,6 +85,7 @@ Set them however you prefer:
 | `nutanix_endpoint`  | yes      | -       | Prism Central hostname or IP address.                |
 | `nutanix_port`      | no       | `9440`  | Prism Central port.                                  |
 | `nutanix_insecure`  | no       | `true`  | Skip TLS certificate verification when connecting.   |
+| `enable_pc76_operations` | no  | `false` | Set to `true` on Prism Central 7.6 or later to add the extra operations it requires to the roles. |
 
 ### 2. Apply
 
@@ -117,6 +124,7 @@ It reads these environment variables, which are commonly used by the `nkp` CLI w
 | `NUTANIX_PASSWORD`   | `nutanix_password`  |
 | `NUTANIX_ENDPOINT`   | `nutanix_endpoint`  |
 | `NUTANIX_PORT`       | `nutanix_port`      |
+| `NUTANIX_PC76`       | `enable_pc76_operations` (optional; set to `true` for Prism Central 7.6 or later) |
 
 Any arguments you pass to `tf.sh` are forwarded straight to `tofu`/`terraform`:
 

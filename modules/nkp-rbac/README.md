@@ -66,6 +66,7 @@ instead, set `var.password`; the random password is then not created.
 | `last_name`       | Last name for the NKP local user account.                                                       | `string` | `"Account"`          |
 | `password`        | Password for the NKP local user account. If `null`, a random password is generated and exposed via the `nkp_password` output. | `string` | `null`               |
 | `password_length` | Length of the generated password. Only used when `password` is `null`. Must be `>= 8`.                        | `number` | `16`                 |
+| `enable_pc76_operations` | Add the extra operations required on Prism Central 7.6 or later to the NKP and CSI roles. Only enable on PC 7.6+, as the operations do not exist on earlier versions. | `bool` | `false` |
 
 ## Outputs
 
@@ -91,5 +92,8 @@ Outputs tied to the user account and its policies are `null` when
   - CSI Driver role: [CSI non-admin permissions list](https://portal.nutanix.com/page/documents/details?targetId=CSI-Volume-Driver:csi-csi-non-admin-permissions-list-r.html)
 
 > [!IMPORTANT]
->I do not (yet) target PC 7.6. There are a few extra Prism Central permissions that are required if you are running on PC 7.6 - see the linked docs for details.
+> Prism Central 7.6 and later need a few extra permissions (listed in the
+> `nkp_operations_pc76` and `csi_operations_pc76` locals). Set
+> `enable_pc76_operations = true` to add them to the roles. Leave it `false`
+> on earlier versions: those operations don't exist there, so the lookup fails.
 

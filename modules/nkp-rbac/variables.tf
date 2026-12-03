@@ -57,3 +57,9 @@ variable "password_length" {
     error_message = "password_length must be at least 8 characters."
   }
 }
+
+variable "enable_pc76_operations" {
+  description = "Whether to add the extra operations required on Prism Central 7.6 or later to the NKP and CSI roles. Only set this to true when targeting PC 7.6+, as the operations do not exist on earlier versions."
+  type        = bool
+  default     = false
+}

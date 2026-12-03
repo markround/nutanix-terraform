@@ -10,6 +10,9 @@ provider "nutanix" {
 module "nkp" {
   source = "../../modules/nkp-rbac"
 
+  # Add the extra operations required on Prism Central 7.6 or later.
+  enable_pc76_operations = var.enable_pc76_operations
+
   # All nkp_user values default to the standard NKP service account.
   # Override any of them as needed, for example:
   #
