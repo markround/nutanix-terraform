@@ -29,6 +29,14 @@ locals {
     "View_Cluster_Vgpu_Profiles",    
   ]
 
+  nkp_operations_pc76 = [
+    "Deploy_Virtual_Machine_From_VM_Profile",
+    "View_Virtual_Machine_Profile",
+    "View_Physical_Gpu_Profile",
+    "View_Virtual_Gpu_Profile",
+    "View_Resource_Group"
+  ]
+
   csi_operations = [
     "View_Existing_Virtual_Machine",
     "Create_Virtual_Machine_Disk",
@@ -71,16 +79,34 @@ locals {
     "Clone_File_Server_Share",
     "View_Snapshot_File_server_Share", # note weird case
     "Create_File_Server_Share_Snapshot",
-    "Delete_Snapshot_File_server_Share" # note weird case
+    "Delete_Snapshot_File_server_Share", # note weird case
+    "View_Project"
   ]
+
+  csi_operations_pc76 = [
+    "Get_Cluster_Network_Segment",
+    "View_Resource_Group"
+  ]
+
+  # Effective operation lists: the PC 7.6+ operations are only included when
+  # var.enable_pc76_operations is true, as they do not exist on earlier versions.
+  nkp_role_operations = distinct(concat(
+    local.nkp_operations,
+    var.enable_pc76_operations ? local.nkp_operations_pc76 : [],
+  ))
+
+  csi_role_operations = distinct(concat(
+    local.csi_operations,
+    var.enable_pc76_operations ? local.csi_operations_pc76 : [],
+  ))
 }
 
 data "nutanix_operations_v2" "nkp" {
-  for_each = toset(local.nkp_operations)
+  for_each = toset(local.nkp_role_operations)
   filter   = "displayName eq '${each.value}'"
 }
 
 data "nutanix_operations_v2" "csi" {
-  for_each = toset(local.csi_operations)
+  for_each = toset(local.csi_role_operations)
   filter   = "displayName eq '${each.value}'"
 }
