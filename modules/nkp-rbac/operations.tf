@@ -29,6 +29,14 @@ locals {
     "View_Cluster_Vgpu_Profiles",    
   ]
 
+  nkp_operations_pc76 = [
+    "Deploy_Virtual_Machine_From_VM_Profile",
+    "View_Virtual_Machine_Profile",
+    "View_Physical_Gpu_Profile",
+    "View_Virtual_Gpu_Profile",
+    "View_Resource_Groups"
+  ]
+
   csi_operations = [
     "View_Existing_Virtual_Machine",
     "Create_Virtual_Machine_Disk",
@@ -71,7 +79,13 @@ locals {
     "Clone_File_Server_Share",
     "View_Snapshot_File_server_Share", # note weird case
     "Create_File_Server_Share_Snapshot",
-    "Delete_Snapshot_File_server_Share" # note weird case
+    "Delete_Snapshot_File_server_Share", # note weird case
+    "View_Project"
+  ]
+
+  csi_operations_pc76 = [
+    "Get_Cluster_Network_Segment",
+    "View_Resource_Groups"
   ]
 }
 
