@@ -34,13 +34,9 @@ Or check the code out locally and import it from your own filesystem.
 These modules are tested only against:
 
 - **NKP >= 2.19**
-- **Prism Central 7.5**
+- **Prism Central >= 7.5**
 
 Older versions will not work! I specifically target the v4 APIs used in current versions of PC and NKP. 
-
-> [!IMPORTANT]
->I do not (yet) target PC 7.6.
-
 
 ## Requirements
 
