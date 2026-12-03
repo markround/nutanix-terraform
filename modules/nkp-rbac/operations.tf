@@ -34,7 +34,7 @@ locals {
     "View_Virtual_Machine_Profile",
     "View_Physical_Gpu_Profile",
     "View_Virtual_Gpu_Profile",
-    "View_Resource_Groups"
+    "View_Resource_Group"
   ]
 
   csi_operations = [
@@ -85,7 +85,7 @@ locals {
 
   csi_operations_pc76 = [
     "Get_Cluster_Network_Segment",
-    "View_Resource_Groups"
+    "View_Resource_Group"
   ]
 
   # Effective operation lists: the PC 7.6+ operations are only included when
